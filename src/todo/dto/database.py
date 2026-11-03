@@ -1,3 +1,4 @@
+from sqlite3 import Cursor
 from typing import List
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
@@ -42,7 +43,7 @@ class Database(ABC):
     def connection(self) -> DBConnection:
         ...
     
-    def execute(self, stmt: str, parameters: tuple):
+    def execute(self, stmt: str, parameters: tuple) -> Cursor:
         ...
 
     def executemany(self, stmt: str, parameters: List[tuple]):
@@ -54,11 +55,6 @@ class ConnectionPool(ABC):
 
 
 class Repository[T](ABC):
-
-    @property
-    @abstractmethod
-    def databse(self) -> Database:
-        ...
     
     @abstractmethod
     def add(self, entry: T | List[T]):
