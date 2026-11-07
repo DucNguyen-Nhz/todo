@@ -46,7 +46,7 @@ class Database(ABC):
     def execute(self, stmt: str, parameters: tuple) -> Cursor:
         ...
 
-    def executemany(self, stmt: str, parameters: List[tuple]):
+    def executemany(self, stmt: str, parameters: List[tuple]) -> Cursor:
         ...
 
 # TODO: Implement connection pool
