@@ -31,12 +31,15 @@ class TaskRepository(Repository[Task]):
     def database(self) -> Database:
         return self._database
 
+
     def add(self, entry: Task | List[Task]):
         try:
             if isinstance(entry, list):
                 self.database.executemany(_INSERT, [_to_tuple(item) for item in entry])
             else:
                 self.database.execute(_INSERT, _to_tuple(entry))
+
+            self.database.commit()
 
         except Exception as e:
             raise
@@ -50,6 +53,7 @@ class TaskRepository(Repository[Task]):
             _UPDATE,
             (entry.label, entry.duedate, entry.priority, entry.parent, entry.id)
         )
+        self.database.commit()
 
 
     def delete(self, entry: Task):
@@ -58,6 +62,7 @@ class TaskRepository(Repository[Task]):
                 raise ValueError(f'No id found for task: {asdict(entry)}')
 
             self.database.execute(_DELETE, (entry.id,))
+            self.database.commit()
         except Exception as e:
             raise
 

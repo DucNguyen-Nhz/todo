@@ -90,4 +90,9 @@ class SQLite3DB(Database):
             raise DatabaseConnectionMissing('No connection established')
 
         return self.connection.connection.executemany(stmt, parameters)
+    
+    def commit(self):
+        if self.connection.connection is None:
+            raise DatabaseConnectionMissing('No connection established')
 
+        self.connection.connection.commit()
