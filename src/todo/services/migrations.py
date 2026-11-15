@@ -10,7 +10,18 @@ MIGRATIONS: list[str] = [
         parent      INTEGER REFERENCES tasks (id),
         created_at  TEXT NOT NULL DEFAULT (datetime('now'))
     );
+    """,
     """
+    CREATE TABLE IF NOT EXISTS groups (
+        id          INTEGER PRIMARY KEY AUTOINCREMENT,
+        label       TEXT NOT NULL,
+        description TEXT,
+        priority    INTEGER,
+        parent      INTEGER REFERENCES groups (id),
+        created_at  TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+    """
+
 ]
 
 

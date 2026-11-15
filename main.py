@@ -11,19 +11,6 @@ def main():
     conn = db.connection.connection
     if conn is not None:
         migrate(conn)
-    repo = TaskRepository(db)
-
-    tasklist = repo.get_list()
-    print(tasklist)
-    task = Task(
-        label="Test task",
-        duedate=datetime.now(),
-            priority=1
-    )
-    repo.add(task)
-    tasklist = repo.get_list()
-    print(tasklist)
-
 
 if __name__ == "__main__":
     main()
