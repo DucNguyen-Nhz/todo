@@ -9,6 +9,10 @@ from src.todo.services.migrations import migrate
 if __name__ == "__main__":
     
     db = SQLite3DB(path='test.db')
+    conn = db.connection.connection
+    if conn is not None:
+        migrate(conn)
+
     group_repo = GroupRepository(db)
     task_repo = TaskRepository(db)
 
