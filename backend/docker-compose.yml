@@ -1,0 +1,25 @@
+# Temporary development database. Reads DB_* values from backend/.env.
+# Start: docker compose up -d --wait
+# Stop:  docker compose down      (add -v to delete the data too)
+name: todo-backend
+
+services:
+  db:
+    image: mysql:9.4.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASS:?set DB_PASS in .env}
+      MYSQL_DATABASE: ${DB_NAME:?set DB_NAME in .env}
+    command: --character-set-server=utf8mb4
+    ports:
+      - "127.0.0.1:${DB_PORT:-3308}:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      # TCP, so it stays unhealthy during MySQL's socket-only init phase
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_ROOT_PASSWORD mysql -h127.0.0.1 -uroot -e 'SELECT 1'"]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+
+volumes:
+  db_data:
